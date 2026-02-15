@@ -23,3 +23,23 @@ UPDATE runner_orders_cleaned SET duration = "UNKNOWN" WHERE duration IS NULL OR 
 
 SELECT * FROM runner_orders_cleaned WHERE cancellation <> "Restaurant Cancellation" AND cancellation <> "Customer Cancellation" OR cancellation IS NULL;
 UPDATE runner_orders_cleaned SET cancellation = "No Cancellation" WHERE cancellation <> "Restaurant Cancellation" AND cancellation <> "Customer Cancellation" OR cancellation IS NULL;
+
+-- Normalizing the table (distance: number KM and duration: number Minutes)
+
+UPDATE runner_orders_cleaned SET distance = CONCAT(
+    REGEXP_REPLACE (
+        distance,
+        "[^0-9.]",
+        ""
+    ),
+    " KM"
+) WHERE distance <> "UNKNOWN";
+
+UPDATE runner_orders_cleaned SET duration = CONCAT(
+    REGEXP_REPLACE (
+        distance,
+        "[^0-9.]",
+        ""
+    ),
+    " min"
+) WHERE duration <> "UNKNOWN";
