@@ -25,6 +25,7 @@ SELECT * FROM runner_orders_cleaned WHERE cancellation <> "Restaurant Cancellati
 UPDATE runner_orders_cleaned SET cancellation = "No Cancellation" WHERE cancellation <> "Restaurant Cancellation" AND cancellation <> "Customer Cancellation" OR cancellation IS NULL;
 
 -- Normalizing the table (distance: number KM and duration: number Minutes)
+-- the regexp just select all what isn't a number or point and delete it. Concat function put the rigth magnitud
 
 UPDATE runner_orders_cleaned SET distance = CONCAT(
     REGEXP_REPLACE (
